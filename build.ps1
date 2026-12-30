@@ -3,7 +3,7 @@
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 py -3 -m PyInstaller --noconfirm --clean --onefile --windowed --name SonosGlow `
-  --icon assets\sonosglow.ico --add-data "assets\sonosglow.ico;assets" --add-data "assets\logo.png;assets" `
+  --icon assets\sonosglow.ico --add-data "assets\sonosglow.ico;assets" --add-data "assets\logo.png;assets" --add-data "assets\logo-small.png;assets" `
   --collect-submodules soco sonosglow.py
 $plugin = "dist\SonosGlow.streamDeckPlugin"
 if (Test-Path $plugin) { Remove-Item $plugin }

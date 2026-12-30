@@ -525,10 +525,17 @@ class App:
         w.title("SonosGlow")
         try:
             w.iconbitmap(default=str(resource("sonosglow.ico")))
-            self.icon = ImageTk.PhotoImage(Image.open(resource("logo.png")).resize((256, 256)))
-            w.iconphoto(True, self.icon)
+            logo = Image.open(resource("logo.png")).convert("RGBA")
+            small = Image.open(resource("logo-small.png")).convert("RGBA")    # reads at 16-48 px
+            self.icons = [ImageTk.PhotoImage(img.resize((n, n), Image.LANCZOS))
+                          for img, n in ((logo, 256), (small, 48), (small, 32), (small, 16))]
+            w.iconphoto(True, *self.icons)  # Windows picks the size it needs
         except Exception:
-            pass                        # no icon is fine
+            log_error("Couldn't load the window icon")
+        self.caption_for = None
+        w.update_idletasks()
+        self.set_window_icon()
+        self.style_titlebar(DEFAULT_PALETTE[0])
         w.configure(bg=self.BG, padx=18, pady=16)
         w.resizable(False, False)
         w.protocol("WM_DELETE_WINDOW", self.quit)
@@ -618,6 +625,41 @@ class App:
         subprocess.Popen([str(edge / "Microsoft/Edge/Application/msedge.exe"), f"--app={SONOS_URL}",
                           f"--window-position={x},{y}", "--window-size=1200,860"])
 
+    def set_window_icon(self):
+        """Tk 9 doesn't pass its icon on to Windows, so hand the .ico to the window directly."""
+        if not WINDOWS:
+            return
+        try:
+            user32 = ctypes.windll.user32
+            user32.LoadImageW.restype = ctypes.c_void_p
+            user32.SendMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_void_p]
+            hwnd = user32.GetParent(self.root.winfo_id())
+            ico = str(resource("sonosglow.ico"))
+            for which, size in ((0, 16), (1, 32)):     # ICON_SMALL (title bar), ICON_BIG (Alt+Tab)
+                handle = user32.LoadImageW(None, ico, 1, size, size, 0x10)   # IMAGE_ICON, LR_LOADFROMFILE
+                if handle:
+                    user32.SendMessageW(hwnd, 0x80, which, handle)            # WM_SETICON
+        except (AttributeError, OSError):
+            pass
+
+    def style_titlebar(self, colour):
+        """Dark title bar on Windows 11, tinted with the album colour, with a glowing border."""
+        if not WINDOWS:
+            return
+        try:
+            hwnd = ctypes.windll.user32.GetParent(self.root.winfo_id())
+            dwm = ctypes.windll.dwmapi
+            def put(attr, value):
+                v = ctypes.c_int(value)
+                dwm.DwmSetWindowAttribute(hwnd, attr, ctypes.byref(v), ctypes.sizeof(v))
+            ref = lambda c: int(c[0]) | int(c[1]) << 8 | int(c[2]) << 16     # COLORREF is 0x00BBGGRR
+            put(20, 1)                                                     # dark mode (Windows 10 too)
+            put(35, ref(mix((16, 18, 22), colour, 0.18)))                  # caption colour (Windows 11)
+            put(36, ref((242, 243, 245)))                                  # caption text
+            put(34, ref(colour))                                           # window border
+        except (AttributeError, OSError):
+            pass                        # older Windows: keep the normal title bar
+
     def draw(self):
         if self.deck.want_sonos:
             self.deck.want_sonos = False
@@ -629,6 +671,10 @@ class App:
             self.canvas.itemconfigure(item, fill="#%02x%02x%02x" % grid[y][x])
         self.title.configure(text=s.message or s.title)
         self.artist.configure(text=s.artist)
+        caption = tuple(s.palette[0]) if not s.message else DEFAULT_PALETTE[0]
+        if caption != self.caption_for:     # new song: re-tint the title bar
+            self.caption_for = caption
+            self.style_titlebar(caption)
         key = None if s.art is None else (s.title, s.artist, s.art.size)
         if key != self.art_seen:
             self.art_seen = key
