@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6a2b"/>
+      <stop offset="0.38" stop-color="#ff2d87"/>
+      <stop offset="0.7" stop-color="#8a3cff"/>
+      <stop offset="1" stop-color="#00e0c6"/>
+    </linearGradient>
+    <filter id="bloom" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1280" height="400" fill="#07080c"/>
+  <!-- a row of keys catching the glow -->
+  <g fill="url(#g)" opacity="0.10">
+    <rect x="40" y="330" width="52" height="40" rx="9"/><rect x="100" y="330" width="52" height="40" rx="9"/>
+    <rect x="160" y="330" width="52" height="40" rx="9"/><rect x="220" y="330" width="52" height="40" rx="9"/>
+    <rect x="280" y="330" width="52" height="40" rx="9"/><rect x="340" y="330" width="52" height="40" rx="9"/>
+    <rect x="400" y="330" width="52" height="40" rx="9"/><rect x="460" y="330" width="52" height="40" rx="9"/>
+    <rect x="520" y="330" width="52" height="40" rx="9"/><rect x="580" y="330" width="52" height="40" rx="9"/>
+    <rect x="640" y="330" width="52" height="40" rx="9"/><rect x="700" y="330" width="52" height="40" rx="9"/>
+    <rect x="760" y="330" width="52" height="40" rx="9"/><rect x="820" y="330" width="52" height="40" rx="9"/>
+    <rect x="880" y="330" width="52" height="40" rx="9"/><rect x="940" y="330" width="52" height="40" rx="9"/>
+    <rect x="1000" y="330" width="52" height="40" rx="9"/><rect x="1060" y="330" width="52" height="40" rx="9"/>
+    <rect x="1120" y="330" width="52" height="40" rx="9"/><rect x="1180" y="330" width="52" height="40" rx="9"/>
+  </g>
+  <svg x="70" y="56" width="256" height="256" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="Lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6a2b"/>
+      <stop offset="0.38" stop-color="#ff2d87"/>
+      <stop offset="0.7" stop-color="#8a3cff"/>
+      <stop offset="1" stop-color="#00e0c6"/>
+    </linearGradient>
+    <radialGradient id="Lcore" cx="0.42" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="0.25" stop-color="#ffd2b8"/>
+      <stop offset="1" stop-color="#ff2d87" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="Lbloom" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="Lsoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="Ltile"><rect x="24" y="24" width="464" height="464" rx="104"/></clipPath>
+  </defs>
+
+  <!-- the tile: a keycap at night -->
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="#07080c"/>
+  <g clip-path="url(#Ltile)">
+    <!-- faint key grid, lit by the glow -->
+    <g fill="url(#Lg)" opacity="0.16">
+      <rect x="52" y="52" width="72" height="72" rx="16"/><rect x="140" y="52" width="72" height="72" rx="16"/>
+      <rect x="228" y="52" width="72" height="72" rx="16"/><rect x="316" y="52" width="72" height="72" rx="16"/>
+      <rect x="404" y="52" width="72" height="72" rx="16"/>
+      <rect x="52" y="388" width="72" height="72" rx="16"/><rect x="140" y="388" width="72" height="72" rx="16"/>
+      <rect x="228" y="388" width="72" height="72" rx="16"/><rect x="316" y="388" width="72" height="72" rx="16"/>
+      <rect x="404" y="388" width="72" height="72" rx="16"/>
+    </g>
+    <ellipse cx="200" cy="256" rx="260" ry="200" fill="url(#Lg)" opacity="0.22" filter="url(#Lbloom)"/>
+  </g>
+
+  <!-- the orb: a speaker made of light -->
+  <circle cx="196" cy="256" r="78" fill="url(#Lg)" filter="url(#Lbloom)"/>
+  <circle cx="196" cy="256" r="78" fill="url(#Lcore)"/>
+
+  <!-- sound waves, broken into key-sized steps -->
+  <g fill="none" stroke="url(#Lg)" stroke-linecap="round" filter="url(#Lsoft)">
+    <path d="M 304 172 A 118 118 0 0 1 304 340" stroke-width="22" stroke-dasharray="40 16"/>
+    <path d="M 352 128 A 178 178 0 0 1 352 384" stroke-width="20" stroke-dasharray="44 18" opacity="0.8"/>
+    <path d="M 398 92 A 236 236 0 0 1 398 420" stroke-width="18" stroke-dasharray="48 20" opacity="0.55"/>
+  </g>
+
+  <!-- rim light -->
+  <rect x="25.5" y="25.5" width="461" height="461" rx="102.5" fill="none" stroke="url(#Lg)" stroke-width="3" opacity="0.55"/>
+</svg>
+  <text x="370" y="218" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="118" font-weight="800"
+        letter-spacing="-3" fill="url(#g)" filter="url(#bloom)">SonosGlow</text>
+  <text x="376" y="276" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="30" font-weight="500"
+        fill="#c9cbd3" letter-spacing="1">Your music, painted across your keyboard and Stream Deck.</text>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "workspace": "C:\\path\\to\\your\\orca\\workspace",
+  "keys": {
+    "orca1": { "label": "Standup", "icon": "list", "prompt": "/standup" },
+    "orca2": { "label": "News", "icon": "news", "prompt": "/news" },
+    "orca3": { "label": "Receipts", "icon": "receipt", "prompt": "/receipt-sweep" },
+    "orca4": { "label": "Sweep", "icon": "shield", "automation": "your-automation-id" }
+  }
+}

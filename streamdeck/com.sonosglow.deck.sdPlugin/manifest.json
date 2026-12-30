@@ -1,0 +1,204 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Name": "SonosGlow",
+  "UUID": "com.sonosglow.deck",
+  "Version": "1.3.0.0",
+  "Author": "William Pote",
+  "Description": "Album art and controls for the SonosGlow app.",
+  "Category": "SonosGlow",
+  "CategoryIcon": "img/category",
+  "Icon": "img/plugin",
+  "CodePath": "bin/plugin.js",
+  "Nodejs": {
+    "Version": "24"
+  },
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "Album Art",
+      "UUID": "com.sonosglow.deck.art",
+      "Icon": "img/art",
+      "Tooltip": "Shows the cover. Place several together to spread it across them. Press to play or pause.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "img/art-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Play / Pause",
+      "UUID": "com.sonosglow.deck.toggle",
+      "Icon": "img/toggle",
+      "Tooltip": "Play or pause, with a progress ring.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "img/toggle-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Previous",
+      "UUID": "com.sonosglow.deck.previous",
+      "Icon": "img/previous",
+      "Tooltip": "Previous track.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "img/previous-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Next",
+      "UUID": "com.sonosglow.deck.next",
+      "Icon": "img/next",
+      "Tooltip": "Next track.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "img/next-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Volume Down",
+      "UUID": "com.sonosglow.deck.volumedown",
+      "Icon": "img/volumedown",
+      "Tooltip": "Turn it down.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "img/volumedown-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Volume Up",
+      "UUID": "com.sonosglow.deck.volumeup",
+      "Icon": "img/volumeup",
+      "Tooltip": "Turn it up.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "img/volumeup-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Sonos App",
+      "UUID": "com.sonosglow.deck.sonos",
+      "Icon": "img/sonos",
+      "Tooltip": "Opens the Sonos web app to search and pick music.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "img/sonos-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Orca Key 1",
+      "UUID": "com.sonosglow.deck.orca1",
+      "Icon": "img/bot",
+      "Tooltip": "Starts an Orca bot or automation. Set it up in %APPDATA%\\\\sonosglow-keys.json.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "img/bot-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Orca Key 2",
+      "UUID": "com.sonosglow.deck.orca2",
+      "Icon": "img/bot",
+      "Tooltip": "Starts an Orca bot or automation. Set it up in %APPDATA%\\\\sonosglow-keys.json.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "img/bot-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Orca Key 3",
+      "UUID": "com.sonosglow.deck.orca3",
+      "Icon": "img/bot",
+      "Tooltip": "Starts an Orca bot or automation. Set it up in %APPDATA%\\\\sonosglow-keys.json.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "img/bot-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Orca Key 4",
+      "UUID": "com.sonosglow.deck.orca4",
+      "Icon": "img/bot",
+      "Tooltip": "Starts an Orca bot or automation. Set it up in %APPDATA%\\\\sonosglow-keys.json.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "img/bot-key",
+          "ShowTitle": false
+        }
+      ]
+    }
+  ],
+  "URL": "https://github.com/etopple/sonos-glow"
+}
