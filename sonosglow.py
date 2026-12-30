@@ -12,6 +12,11 @@ from tkinter import ttk
 from urllib.parse import parse_qs, urlsplit
 
 import requests
+try:
+    import truststore               # use Windows' trusted certificates, so covers load behind
+    truststore.inject_into_ssl()    # TLS-inspecting firewalls and VPNs (Cloudflare WARP, Zscaler...)
+except ImportError:
+    pass
 from PIL import Image, ImageTk
 
 # ---- things to play with ---------------------------------------------------
@@ -89,7 +94,7 @@ def seconds(text):
 class State:
     """What is playing. Replaced whole by the player thread, read by the window."""
     def __init__(self, **kw):
-        self.title = self.artist = self.room = self.message = ""
+        self.title = self.artist = self.album = self.station = self.room = self.message = ""
         self.playing = False
         self.position = self.duration = 0.0
         self.volume = None
@@ -168,8 +173,13 @@ class SonosPlayer(threading.Thread):
         stamp = time.monotonic()
         volume = zone.volume
         self.load_art(t["album_art"])
+        try:
+            station = lead.get_current_media_info().get("channel", "")   # e.g. a Pandora station
+        except Exception:
+            station = ""
         self.state = State(
             title=t["title"] or "Nothing playing", artist=t["artist"],
+            album=t.get("album", ""), station=station,
             room=zone.player_name, playing=mode in ("PLAYING", "TRANSITIONING"),
             position=seconds(t["position"]), duration=seconds(t["duration"]),
             volume=volume, palette=self._palette, art=self._art, stamp=stamp)
@@ -550,6 +560,7 @@ class App:
         text.pack(side="left", fill="both", expand=True)
         self.title = self.label(text, 16, self.FG, "bold")
         self.artist = self.label(text, 11, self.DIM)
+        self.album = self.label(text, 9, "#6f7580")
         bar = tk.Frame(text, bg=self.BG)
         bar.pack(anchor="w", pady=(8, 0))
         for caption, command, value in (("Prev", "previous", None), ("Play / Pause", "toggle", None),
@@ -671,6 +682,7 @@ class App:
             self.canvas.itemconfigure(item, fill="#%02x%02x%02x" % grid[y][x])
         self.title.configure(text=s.message or s.title)
         self.artist.configure(text=s.artist)
+        self.album.configure(text="  ·  ".join(x for x in (s.album, s.station) if x and x != s.title))
         caption = tuple(s.palette[0]) if not s.message else DEFAULT_PALETTE[0]
         if caption != self.caption_for:     # new song: re-tint the title bar
             self.caption_for = caption

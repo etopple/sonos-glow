@@ -61,7 +61,7 @@ SonosGlow must be running for the music keys to work. The Orca keys work without
 
 ### Run from source
 
-With Python 3 installed, double-click `Start.bat`. It installs the Python packages that SonosGlow needs (SoCo, Pillow and Requests) and then starts the app. To see the lights with invented songs and no Sonos, double-click `Demo.bat`.
+With Python 3 installed, double-click `Start.bat`. It installs the Python packages that SonosGlow needs (SoCo, Pillow, Requests and Truststore) and then starts the app. To see the lights with invented songs and no Sonos, double-click `Demo.bat`.
 
 ## How it connects to Sonos
 
@@ -138,7 +138,7 @@ The settings are at the top of `sonosglow.py`:
 ## Build
 
 ```powershell
-py -3 -m pip install pyinstaller soco pillow requests
+py -3 -m pip install pyinstaller soco pillow requests truststore
 .\build.ps1
 ```
 

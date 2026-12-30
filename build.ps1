@@ -1,5 +1,5 @@
 # Builds dist\SonosGlow.exe and dist\SonosGlow.streamDeckPlugin.
-# Needs Python 3 with: pip install pyinstaller soco pillow requests
+# Needs Python 3 with: pip install pyinstaller soco pillow requests truststore
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 py -3 -m PyInstaller --noconfirm --clean --onefile --windowed --name SonosGlow `

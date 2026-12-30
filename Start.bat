@@ -6,10 +6,10 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-py -3 -c "import soco, PIL, requests" >nul 2>nul
+py -3 -c "import soco, PIL, requests, truststore" >nul 2>nul
 if errorlevel 1 (
   echo Installing what SonosGlow needs...
-  py -3 -m pip install --quiet --disable-pip-version-check soco pillow requests
+  py -3 -m pip install --quiet --disable-pip-version-check soco pillow requests truststore
   if errorlevel 1 (
     echo Could not install the pieces SonosGlow needs. Check the message above.
     pause
