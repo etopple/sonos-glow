@@ -4,6 +4,20 @@ SonosGlow is a small Windows app that connects your Sonos to a Logitech RGB keyb
 
 SonosGlow is not made by, or connected to, Sonos, Logitech or Elgato.
 
+## Screenshots
+
+All screenshots use demo mode (`SonosGlow.exe --demo`), which plays invented songs. The keyboard in the app window is a live preview of what SonosGlow sends to the real keyboard.
+
+| Playing | Volume change | Paused |
+|---|---|---|
+| ![SonosGlow playing a song](docs/app-playing.png) | ![The number row shows the volume while the rest of the keyboard dims](docs/app-volume.png) | ![The keys dim and breathe while paused](docs/app-paused.png) |
+
+**Stream Deck.** These are the images that the plugin sends to the keys. The four Album Art keys share one cover.
+
+| Music keys | Orca keys: starting, started, failed |
+|---|---|
+| ![Stream Deck with album colors](docs/streamdeck-playing.png) | ![Orca keys starting, started and failed](docs/streamdeck-orca.png) |
+
 ## What it does
 
 ### Keyboard
